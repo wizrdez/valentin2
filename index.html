@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="hu">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Leszel a Valentinom?</title>
+
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: column;
+            font-family: "Arial", sans-serif;
+            background: linear-gradient(135deg, #ff9ecb, #ff6fa8);
+            overflow: hidden;
+        }
+
+        h1 {
+            color: white;
+            font-size: 40px;
+            text-shadow: 2px 2px 6px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+        }
+
+        .buttons {
+            display: flex;
+            gap: 25px;
+        }
+
+        button {
+            font-size: 22px;
+            padding: 12px 35px;
+            border: none;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.2s;
+            position: relative;
+        }
+
+        #yes {
+            background-color: #ff0033;
+            color: white;
+            box-shadow: 0 0 10px rgba(255,0,80,0.6);
+        }
+
+        #yes:hover {
+            transform: scale(1.1);
+        }
+
+        #no {
+            background-color: white;
+            color: black;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        #cat-gif {
+            width: 320px;
+            margin-top: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 15px rgba(0,0,0,0.3);
+        }
+
+        /* KONFETTI */
+        .confetti {
+            position: fixed;
+            width: 10px;
+            height: 10px;
+            background-color: red;
+            top: 50%;
+            left: 50%;
+            opacity: 0.9;
+            pointer-events: none;
+            animation: fall 1.2s linear forwards;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translate(var(--x), var(--y)) rotate(720deg);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <h1 id="question">Leszel a valentinom? ❤️</h1>
+
+    <div class="buttons" id="buttons">
+        <button id="yes" onclick="showCat()">Igen</button>
+        <button id="no" onmouseover="moveButton()">Nem</button>
+    </div>
+
+    <img id="cat-gif" class="hidden" src="https://media1.tenor.com/m/NIWxV4fiBdIAAAAC/kinji-hakari-hakari.gif">
+
+    <script>
+        function moveButton() {
+            let noBtn = document.getElementById("no");
+
+            // AGRESSZÍV, NAGY ELTOLÁS
+            let offsetX = (Math.random() * 600) - 300;
+            let offsetY = (Math.random() * 600) - 300;
+
+            noBtn.style.transform = `translate(${offsetX}px, ${offsetY}px)`;
+        }
+
+        function showCat() {
+            // eltűnik a kérdés + gombok
+            document.getElementById("question").classList.add("hidden");
+            document.getElementById("buttons").classList.add("hidden");
+            document.getElementById("cat-gif").classList.remove("hidden");
+
+            // KONFETTI INDÍTÁSA
+            startConfetti();
+        }
+
+        function startConfetti() {
+            for (let i = 0; i < 80; i++) {
+                createConfetti();
+            }
+        }
+
+        function createConfetti() {
+            const confetti = document.createElement("div");
+            confetti.classList.add("confetti");
+
+            // random szín
+            const colors = ["#ff1744", "#ffea00", "#00e676", "#2979ff", "#ff9100", "#e040fb"];
+            confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+
+            // random irány
+            confetti.style.setProperty("--x", (Math.random() * 1200 - 600) + "px");
+            confetti.style.setProperty("--y", (Math.random() * 1200 - 600) + "px");
+
+            document.body.appendChild(confetti);
+
+            // eltávolítás animáció után
+            setTimeout(() => confetti.remove(), 1200);
+        }
+    </script>
+
+</body>
+</html>
